@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RESTART – obnov systém</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Přeskočit na obsah</a>
+
+  <header class="topbar" id="topbar" hidden>
+    <a href="#mapa" class="brand" aria-label="Zpět na mapu">RE<span>START</span></a>
+    <div class="topbar-stats">
+      <div class="xp-box">
+        <div class="xp-label">
+          <span id="level-name">Stážista</span>
+          <span id="xp-text">0 XP</span>
+        </div>
+        <div class="bar" id="xp-bar-wrap" role="progressbar" aria-label="Postup do dalšího levelu"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="bar-fill" id="xp-bar"></div>
+        </div>
+      </div>
+      <div class="batteries" id="batteries" hidden></div>
+    </div>
+    <a href="#profil" class="avatar-btn" id="avatar-btn" aria-label="Můj profil"></a>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
