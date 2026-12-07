@@ -2305,7 +2305,7 @@ function renderCertificate() {
   const hash = fnv1a(JSON.stringify([state.player.name, state.xp, res.missions, state.finishedAt]));
   const certId = `RST-${hash.slice(0, 4)}-${hash.slice(4)}`;
   const timeText = state.playMs ? fmtDuration(state.playMs) : 'neměřeno';
-  const period = state.startedAt
+  const period = state.startedAt && fmtDate(state.startedAt) !== fmtDate(state.finishedAt)
     ? `${fmtDate(state.startedAt)} – ${fmtDate(state.finishedAt)}`
     : fmtDate(state.finishedAt);
 

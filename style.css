@@ -959,3 +959,26 @@ a.mission-row:hover { border-color: var(--accent); }
 /* Výsledek mise (3 statistiky): vždy 3 vedle sebe, i na telefonu */
 .screen .result .stats,
 .result .stats { grid-template-columns: repeat(3, 1fr); }
+/* ---------- Certifikát: tisk na jednu stránku A4 (úprava po testování) ---------- */
+@media print {
+  @page { size: A4 portrait; margin: 8mm; }
+
+  /* Zmenší všechny velikosti zadané v rem (písma, mezery) zhruba o pětinu */
+  html { font-size: 13px; }
+
+  .cert { padding: 18px 22px; font-size: 12px; line-height: 1.4; }
+  .cert::before { inset: 6px; }
+  .cert-hero { grid-template-columns: 1fr 130px; gap: 14px; margin: 12px 0; }
+  .cert-glitch figcaption { font-size: 0.8rem; }
+  .glitch-angry { max-width: 120px; }
+  .cert-stats { gap: 8px; }
+  .cert-stat { padding: 8px; }
+  .cert-grid { gap: 16px; margin-top: 14px; }
+  .cert-row { margin-bottom: 5px; }
+  .cert-rvp { gap: 6px; }
+  .cert-rvp li { padding: 6px 10px; }
+  .cert-badges { margin-top: 12px; }
+  .cert-foot { margin-top: 14px; }
+  .cert-stamp { width: 90px; }
+  .cert-disclaimer { margin-top: 6px; }
+}
