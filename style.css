@@ -984,15 +984,20 @@ a.mission-row:hover { border-color: var(--accent); }
 }
 /* ---------- Certifikát: roztažení přes celou stránku A4 (úprava po testování) ---------- */
 @media print {
-  /* A4 = 297 mm, minus okraje 2 × 8 mm = 281 mm; pár mm rezerva, ať nevznikne 2. stránka */
+  /* Řetěz výšek: stránka → body → main → obrazovka → certifikát.
+     Procenta fungují i tehdy, když prohlížeč stránku při tisku zmenší. */
+  html, body { height: 100%; min-height: 0; margin: 0; }
+  main#app { height: 100%; margin: 0; padding: 0; }
+  .screen.cert-screen { height: 100%; margin: 0; padding: 0; }
+
   .cert {
-    min-height: 277mm;
+    min-height: calc(100% - 1mm);   /* 1 mm rezerva proti prázdné 2. stránce */
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
 
-  /* Části certifikátu bez vnějších okrajů – mezery mezi nimi teď rozdělí flexbox rovnoměrně */
+  /* Mezery mezi částmi rozdělí flexbox rovnoměrně */
   .cert-hero,
   .cert-grid,
   .cert-badges,
