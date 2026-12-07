@@ -982,3 +982,26 @@ a.mission-row:hover { border-color: var(--accent); }
   .cert-stamp { width: 90px; }
   .cert-disclaimer { margin-top: 6px; }
 }
+/* ---------- Certifikát: roztažení přes celou stránku A4 (úprava po testování) ---------- */
+@media print {
+  /* A4 = 297 mm, minus okraje 2 × 8 mm = 281 mm; pár mm rezerva, ať nevznikne 2. stránka */
+  .cert {
+    min-height: 277mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Části certifikátu bez vnějších okrajů – mezery mezi nimi teď rozdělí flexbox rovnoměrně */
+  .cert-hero,
+  .cert-grid,
+  .cert-badges,
+  .cert-foot { margin-top: 0; margin-bottom: 0; }
+
+  /* Trochu větší prvky, ať stránka nepůsobí prázdně */
+  .glitch-angry { max-width: 140px; }
+  .cert-hero { grid-template-columns: 1fr 150px; }
+  .cert-stat { padding: 12px 8px; }
+  .cert-badges { font-size: 1.6rem; }
+  .cert-stamp { width: 105px; }
+}
